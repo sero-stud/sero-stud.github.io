@@ -5,6 +5,14 @@
 
 .stack>*{min-width:0}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.line h2{overflow-wrap:anywhere}
 @media(max-width:420px){nav button{padding:7px 4px}main>.line button{padding:8px 5px;font-size:13px}.line h2{font-size:17px}.bottom{gap:4px}.bottom button{padding:7px 5px}.tag{min-height:40px}.grid button{min-height:44px}#account button{padding:6px}.pad{padding:13px}}
+
+.areaLine{display:flex;align-items:center;font-size:13px;gap:5px;margin:5px 0}.areaLine strong{flex:1;overflow-wrap:anywhere}.areaLine button{padding:3px 7px;min-height:36px;color:#1656ae}
+#areaStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#areaStats button{font-weight:550;padding:5px 2px}#areaStats b{margin-left:5px;font-size:17px}
+.basePin{display:block;position:relative;width:24px;height:24px;background:#e93e36;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px #28111366;pointer-events:none}
+.basePin:after{content:"";position:absolute;inset:5px;border-radius:50%;background:white}
+.tapTip{position:absolute;z-index:2;top:14px;left:50%;transform:translateX(-50%);padding:7px 12px;background:#163460ed;border-radius:20px;color:white;font-size:12px;pointer-events:none;white-space:nowrap}
+@media(max-width:990px){.tapTip{top:59px;font-size:11px;padding:4px 10px}}
+@media(max-width:760px){.areaLine{font-size:12px}.areaLine button{padding:3px;font-size:12px}#areaStats{gap:4px;grid-template-columns:1fr 1fr 1fr 1.35fr}#areaStats button{font-size:12px}#areaStats b{display:block;line-height:1.15;margin:0}.mapcard{height:49dvh;min-height:330px}.kpis{margin:6px 0}}
 </style>
 <header><div class="brand"><i></i>세로 <span>영업지도</span></div><nav id="tabs"></nav><div id="account"></div></header>
 <div class="msg" id="notice" hidden></div><main id="app"></main><dialog id="d"></dialog><div id="toast" role="status"></div>
@@ -179,7 +187,7 @@ function leave() {
   serial++;
   searchEpoch++;
   me = token = "";
-  selected = null; choices = [];
+  selected = null; choices = []; areaFilter = 0; moving = false;
   rows = [];
   pool = [];
   shops = [];
@@ -275,7 +283,7 @@ function aggregate() {
   }
 }
 function go(i) {
-  searchEpoch++;
+  searchEpoch++; moving = false;
   tab = i;
   render();
 }
@@ -337,7 +345,7 @@ function render() {
     btn("전 업종", "near(false)") +
     '<button id="more" ' +
     (cursor?.more ? "" : "hidden") +
-    ' onclick="near(false,true)">더 보기</button></div></section>';
+    ' onclick="near(false,true)">더 보기</button></div><span class="tapTip">지도 빈 곳을 눌러 핀 이동</span></section>';
   app.innerHTML +=
     '<div class="' +
     (tab === 0 ? "split" : "") +
@@ -366,6 +374,17 @@ function color(t) {
               ? "#8855cf"
               : "#128271";
 }
+let areaFilter = 0, moving = false;
+function areaStatus(data) {
+  const tests = [()=>true,t=>!t.visits,t=>!!t.visits,t=>t.revisit];
+  const names = ["전체","미방문","방문","재방문 필요"];
+  $("areaStats").innerHTML = tests.map((test,i)=>
+    btn(names[i]+" <b>"+data.filter(test).length+"</b>", "areaFilter="+i+";showRows()", areaFilter===i?"on":"")
+  ).join("");
+  $("areaHint").textContent = moving ? "선택 지점 주변 조회 중…" :
+    (cursor ? (cursor.label || "지도 중심")+" · 500m · "+(cursor.cafe?"카페":"전 업종")+(cursor.more?" · 더 보기 가능":"") : "범위 제한 없음");
+  return data.filter(tests[areaFilter]);
+}
 function showRows() {
   let data = shops.filter(
     (t) =>
@@ -388,6 +407,7 @@ function showRows() {
         .toLowerCase()
         .includes(term.trim().toLowerCase()),
   );
+  if (!tab) data = areaStatus(data);
   data.sort((a, b) =>
     tab === 2
       ? Number(b.revisit) - Number(a.revisit) ||
@@ -476,27 +496,14 @@ function initMap() {
       });
       observer.observe(frame);
     }
-    if (cursor) {
-      const point = new n.LatLng(cursor.y, cursor.x);
-      new n.Circle({
-        map: m,
-        center: point,
-        radius: 500,
-        fillColor: "#2768ef",
-        fillOpacity: 0.07,
-        strokeColor: "#2768ef",
-        strokeWeight: 2,
+    n.Event.addListener(m, "click", e => {
+      if (map !== m || d.open || !e.coord || e.overlay) return;
+      const target = e.pointerEvent?.target;
+      if (target?.closest?.(".dot,.basePin")) return;
+      near(cursor?.cafe ?? true, false, {
+        x:e.coord.lng(), y:e.coord.lat(), name:"선택 지점", tap:true
       });
-      new n.Marker({
-        map: m,
-        position: point,
-        icon: {
-          content:
-            '<div style="background:#153471;border:3px solid white;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 3px #2364dc"></div>',
-          anchor: new n.Point(9, 9),
-        },
-      });
-    }
+    });
     n.Event.addListener(m, "idle", () => {
       if (map === m) {
         center = { x: m.getCenter().lng(), y: m.getCenter().lat() };
@@ -531,6 +538,14 @@ function paint(data) {
   if (!map) return;
   pins.forEach((p) => p.setMap(null));
   pins = [];
+  if (cursor) {
+    const n = naver.maps, point = new n.LatLng(cursor.y,cursor.x);
+    pins.push(new n.Circle({map,center:point,radius:500,clickable:false,
+      fillColor:"#2768ef",fillOpacity:0.065,strokeColor:"#2768ef",strokeWeight:2}));
+    pins.push(new n.Marker({map,position:point,zIndex:5000,clickable:false,
+      title:"조회 기준점",icon:{content:'<span class="basePin"></span>',
+      size:new n.Size(24,32),anchor:new n.Point(12,32)}}));
+  }
   function dot(t) {
     return (
       '<span class="dot" style="background:' +
@@ -554,7 +569,10 @@ function paint(data) {
           anchor: new n.Point(17, 34),
         },
       });
-    n.Event.addListener(p, "click", () => detail(t.i));
+    n.Event.addListener(p, "click", e => {
+      e?.pointerEvent?.stopPropagation?.();
+      detail(t.i);
+    });
     pins.push(p);
   });
   if (map && here)
@@ -576,18 +594,30 @@ function searchBox() {
     '<section style="margin:0 0 12px"><form class="row" onsubmit="searchPlace(event)"><input type="search" style="flex:1;min-width:0" aria-label="목적지 검색" id="place" maxlength="80" required placeholder="' +
     "역명, 장소 또는 주소 검색" +
     '"><button class="solid" style="white-space:nowrap">검색</button></form><div id="matches" aria-live="polite"></div>' +
-    (cursor
-      ? '<div class="line" style="margin-top:6px"><b style="overflow-wrap:anywhere">' +
-        esc(cursor.label || "지도 중심") +
-        " · 반경 500m</b>" +
-        btn("범위 해제", "clearRadius()", "quiet") +
-        "</div>"
-      : "") +
+    '<div class="areaLine"><strong id="areaHint" aria-live="polite"></strong>' +
+    btn("전체 지도", "overview()", "quiet") +
+    btn("범위 해제", "clearRadius()", "quiet") +
+    '</div><div id="areaStats" aria-label="조회한 매장 필터"></div>' +
     "</section>"
   );
 }
+function overview() {
+  areaFilter = scope = state = person = 0;
+  term = "";
+  clearRadius();
+  if (!map) return;
+  const pts = shops.filter(t=>t.s.x && t.s.y).map(t=>new naver.maps.LatLng(t.s.y,t.s.x));
+  if (!map || !pts.length) return;
+  if (pts.length === 1) map.setCenter(pts[0]);
+  else {
+    const bounds = new naver.maps.LatLngBounds(pts[0],pts[0]);
+    pts.forEach(pt=>bounds.extend(pt));
+    map.fitBounds(bounds,{top:65,right:35,bottom:85,left:35});
+  }
+}
 function clearRadius() {
   searchEpoch++;
+  moving = false; areaFilter = 0;
   cursor = origin = null;
   render();
 }
@@ -620,6 +650,7 @@ async function searchPlace(e) {
     return;
   }
   out.textContent = "위치를 찾는 중…";
+  if (moving) { moving = false; showRows(); }
   const [geo, local] = await Promise.all([
         addresses(q).catch(() => null),
         api("places", { query: q }).catch(() => null),
@@ -671,16 +702,12 @@ function distance(a, b) {
 
 function locate() {
   if (!navigator.geolocation) return toast("위치 기능을 사용할 수 없어요.");
-  const g = ++searchEpoch;
+  const g = ++searchEpoch; moving = false;
   navigator.geolocation.getCurrentPosition(
     (p) => {
       if (g !== searchEpoch) return;
-      cursor = null;
-      center = origin = here = { x: p.coords.longitude, y: p.coords.latitude };
-      if (map) map.setCenter(new naver.maps.LatLng(center.y, center.x));
-      aggregate();
-      if (!tab) render();
-      toast("내 위치를 중심으로 조회할 수 있어요.");
+      here = { x: p.coords.longitude, y: p.coords.latitude };
+      near(cursor?.cafe ?? true,false,{...here,name:"내 위치"});
     },
     () => toast("위치 권한을 확인하거나 지도를 이동하세요."),
     { timeout: 10000 },
@@ -695,19 +722,35 @@ async function near(cafe, more = false, place = null) {
         page: 1,
       };
   const epoch = ++searchEpoch;
+  moving = true;
   if (!more) {
     center = {x:q.x,y:q.y};
     origin = cursor = q;
-    zoom = 14;
     pool = [];
-    scope = state = person = 0;
-    term = "";
-    render();
-  }
-  toast("주변 매장 조회 중…");
+    areaFilter = 0;
+    if (place?.tap && map && !tab) {
+      zoom = map.getZoom();
+      map.setCenter(new naver.maps.LatLng(q.y,q.x));
+      $("matches").textContent = "";
+      $("place").value = "";
+      $("more").hidden = true;
+      aggregate();
+      showRows();
+    } else {
+      zoom = 14;
+      scope = state = person = 0;
+      term = "";
+      render();
+    }
+  } else if (!tab) showRows();
   try {
+    if (place?.tap) {
+      await new Promise(resolve => setTimeout(resolve,280));
+      if (epoch !== searchEpoch) return;
+    }
     const r = await api("near", { x: q.x, y: q.y, page: q.page, cafe: q.cafe });
     if (epoch !== searchEpoch) return;
+    moving = false;
     pool = [...new Map((more ? pool.concat(r.items) : r.items).map(s => [s.id,s])).values()];
     cursor = { ...q, more: r.more };
     origin = q;
@@ -723,6 +766,9 @@ async function near(cafe, more = false, place = null) {
         (r.more ? " · 더 보기 가능" : ""),
     );
   } catch (x) {
+    if (epoch !== searchEpoch) return;
+    moving = false;
+    if (!tab && $("list")) showRows();
     toast(x.message);
   }
 }
@@ -910,7 +956,7 @@ function focusStore() {
   center = { x: Number(selected.s.x), y: Number(selected.s.y) };
   cursor = origin = null;
   zoom = 18;
-  state = person = scope = dist = 0;
+  state = person = scope = dist = areaFilter = 0;
   term = "";
   d.close();
   go(0);
