@@ -1,0 +1,1045 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>세로 · 영업 지도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162c49;background:#f3f6fa;font:14px/1.5 system-ui,'Noto Sans CJK KR',sans-serif;letter-spacing:-.35px}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dae2ed;border-radius:11px;padding:10px 12px;min-height:42px;max-width:100%}button,select{cursor:pointer;font-weight:650}button:hover{border-color:#5194ea}button:disabled{opacity:.55}button.on,.solid{color:white;background:#155ddd;border-color:#155ddd}input,textarea{width:100%}h1,h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.9px}small,.sub{color:#61738b;font-size:12px}b{font-weight:750}header,.row,nav,.line{display:flex;align-items:center;gap:8px}.line,header{justify-content:space-between}.wrap{display:flex;flex-wrap:wrap;gap:7px}header{padding:15px 4%;background:white;border-bottom:1px solid #dfe5ed}.brand{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:850;letter-spacing:-1px}.brand i{display:block;width:31px;height:31px;border-radius:9px;background:linear-gradient(140deg,#337bff,#104bc5);position:relative}.brand i:before,.brand i:after{content:'';position:absolute;left:8px;top:7px;width:15px;height:7px;border-radius:5px 1px;background:white;transform:skewY(-15deg)}.brand i:after{top:17px}.brand span{color:#1461db}nav button,.quiet{background:transparent;border:none;color:#566781}nav button.on,.chip{background:#e6efff;color:#124fb6}.chip{border-radius:7px;padding:4px 8px;font-size:12px;font-weight:700;display:inline-block}main{max-width:1440px;padding:20px 3%;margin:auto}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.card,.kpis>div,dialog{border:1px solid #e1e7ee;border-radius:17px;background:white;padding:17px}.kpis>div{padding:12px 18px}.kpis b{font-size:24px;display:block;letter-spacing:-1px}.kpis>div:first-child{background:#142f58;color:white}.kpis>div:first-child small{color:#bdd7fb}.split{display:grid;grid-template-columns:minmax(330px,36%) 1fr;gap:15px}.panel{height:calc(100dvh - 300px);min-height:465px;overflow:auto}.mapcard{position:relative;padding:0;overflow:hidden;min-height:450px;background:#e6eceb;isolation:isolate}#map{position:absolute;inset:0}.float{position:absolute;z-index:3;left:12px;right:12px;top:12px;pointer-events:none}.float>*{pointer-events:auto;box-shadow:0 3px 12px #172e5122}.bottom{top:auto;bottom:34px}.spot{border:0;min-height:0;background:none;padding:0;position:absolute;text-align:center;transform:translate(-50%,-100%);white-space:nowrap}.dot{display:block;border:3px solid white;border-radius:22px 22px 22px 5px;transform:rotate(-45deg);margin:0 auto;width:34px;height:34px;box-shadow:0 3px 8px #1a344f44}.dot b{transform:rotate(45deg);display:block;line-height:28px;color:white;font-size:13px}.spot em{display:block;font-style:normal;font-weight:700;font-size:11px;background:white;border-radius:6px;padding:2px 5px;box-shadow:0 2px 8px #1a344f20;margin-bottom:3px}.pin{display:inline-block;min-width:10px;height:10px;border-radius:50%;margin-right:6px}.item{width:100%;display:block;text-align:left;border:0;border-bottom:1px solid #e6ebf2;padding:14px 0;border-radius:0;font-weight:400;overflow-wrap:anywhere}.item:hover{background:#f6f9ff}.item b{font-size:15px}.tools{margin:9px 0}.tools select{font-size:13px;padding:8px;flex:1;min-width:0}.tag{font-size:12px;padding:6px 9px;min-height:34px}.msg{font-size:12px;color:#855111;background:#fff1cf;padding:6px 4%;text-align:center}.stack{display:grid;gap:12px}dialog{width:530px;max-width:96vw;padding:0;color:inherit;max-height:91dvh}dialog::backdrop{background:#071e426b}.pad{padding:18px}.sticky{position:sticky;bottom:0;background:white;padding:12px 17px;border-top:1px solid #e0e7f1;z-index:3}.sticky button{width:100%}label{display:block;font-weight:650;font-size:13px}label input,textarea{display:block;margin:5px 0;font-weight:400}a{color:#175ab7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid button{padding:8px 1px;font-size:13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.history{border-left:3px solid #d7e5ff;padding:8px 12px;overflow-wrap:anywhere;white-space:pre-wrap}.login{max-width:370px;margin:12vh auto}.blank{padding:25px 8px;text-align:center;color:#667992}#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#102947;color:#fff;padding:12px 20px;border-radius:16px;z-index:20;min-width:210px;text-align:center}#toast:empty,[hidden]{display:none!important}details summary{cursor:pointer;color:#275aa9;font-weight:bold}summary{padding:7px 0}.metric{font-size:18px;margin-top:8px}.meter{height:6px;border-radius:8px;background:#edf1f7;overflow:hidden;margin-top:8px}.meter div{height:100%}.maplabel{position:absolute;top:48%;width:100%;text-align:center;color:#537082}
+@media(max-width:760px){body{padding-bottom:85px}header{padding:9px 12px}nav{position:fixed;left:0;bottom:0;width:100%;background:white;border-top:1px solid #dee6f1;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:8;gap:0;justify-content:space-around}nav button{font-size:13px;padding:7px 11px}.brand{font-size:17px}main{padding:12px}.kpis{gap:5px;margin:10px 0}.kpis>div{padding:9px 3px;text-align:center;border-radius:12px}.kpis b{font-size:19px}.kpis small{font-size:11px}.split{display:flex;flex-direction:column-reverse;gap:10px}.panel{height:auto;min-height:0}.mapcard{height:42dvh;min-height:307px}.float{left:8px;right:8px}.float>*{padding:7px;font-size:12px;min-height:36px}.card:not(.mapcard){padding:12px}.tools{gap:4px}.tools select{font-size:12px}.spot em{max-width:86px;text-overflow:ellipsis;overflow:hidden}.spot .dot{width:29px;height:29px}.dot b{line-height:23px;font-size:11px}input,textarea{font-size:16px}.cols>*{min-width:0}dialog{margin:auto auto 0;border-radius:20px 20px 0 0;max-height:92dvh;width:100vw;max-width:100vw}.sticky{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+
+.stack>*{min-width:0}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.line h2{overflow-wrap:anywhere}
+@media(max-width:420px){nav button{padding:7px 4px}main>.line button{padding:8px 5px;font-size:13px}.line h2{font-size:17px}.bottom{gap:4px}.bottom button{padding:7px 5px}.tag{min-height:40px}.grid button{min-height:44px}#account button{padding:6px}.pad{padding:13px}}
+</style>
+<header><div class="brand"><i></i>세로 <span>영업지도</span></div><nav id="tabs"></nav><div id="account"></div></header>
+<div class="msg" id="notice" hidden></div><main id="app"></main><dialog id="d"></dialog><div id="toast" role="status"></div>
+<script>
+window.SALES_URL = "https://script.google.com/macros/s/AKfycbyOc5_GSECQ9uKNrRz7I90ljeu5xbbXvSVyqTmVt8V3w4IQza6bWZDZKKEHXgAS60Kr/exec"; // 영업 전용 Apps Script 웹 앱 /exec
+window.MAP_ID = "shp00ewa7b";
+</script><script>
+"use strict";
+const $ = (id) => document.getElementById(id),
+  app = $("app"),
+  d = $("d");
+const storage = (() => {
+  try {
+    return window.localStorage;
+  } catch {
+    return {
+      getItem() {
+        return null;
+      },
+      setItem() {},
+      removeItem() {},
+    };
+  }
+})();
+const users = ["a", "b", "c"],
+  names = { a: "민세한", b: "민경욱", c: "김진솔", "": "미지정" },
+  colors = { a: "#1960da", b: "#008568", c: "#c15b14", "": "#7b899e" };
+const kinds = [
+  "명함 전달",
+  "점주 상담",
+  "인사 방문",
+  "전화·문자",
+  "견적 전달",
+  "계약 성사",
+  "작업 완료",
+  "정기 관리",
+  "영업 거절",
+];
+const states = [
+  "미방문",
+  "명함 전달",
+  "점주 상담",
+  "관심 고객",
+  "계약 성사",
+  "작업 완료",
+  "정기 관리",
+  "영업 제외",
+  "인사만",
+  "연락만",
+];
+const palette = [
+  "#788ba3",
+  "#246bee",
+  "#8460cc",
+  "#d27907",
+  "#13857f",
+  "#14843f",
+  "#703eab",
+  "#c13b57",
+  "#37778e",
+  "#495b89",
+];
+const quick = [
+  "점주 부재",
+  "직원 전달",
+  "오전 방문 추천",
+  "오후 방문 추천",
+  "기존 업체 있음",
+  "직접 청소",
+  "본사 관리",
+  "가격 문의",
+  "추후 연락",
+  "견적 요청",
+  "재방문 요청",
+  "재방문 금지",
+];
+const esc = (t) =>
+  String(t ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const key = () =>
+    crypto.randomUUID?.() ||
+    Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join(""),
+  day = (n = 0) =>
+    new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10);
+const badge = (u) =>
+  '<span><i class="pin" style="background:' +
+  colors[u] +
+  '"></i>' +
+  names[u] +
+  "</span>";
+const options = (a, sel) =>
+  a
+    .map(
+      (s, i) =>
+        '<option value="' +
+        i +
+        '" ' +
+        (i == sel ? "selected" : "") +
+        ">" +
+        esc(s) +
+        "</option>",
+    )
+    .join("");
+const btn = (s, f, c = "") =>
+  '<button type="button" class="' +
+  c +
+  '" onclick="' +
+  f +
+  '">' +
+  s +
+  "</button>";
+let me = "",
+  token = "",
+  tab = 0,
+  rows = [],
+  pool = [],
+  shops = [],
+  active = [],
+  person = 0,
+  state = 0,
+  term = "",
+  mode = 0,
+  scope = 0,
+  period = 2,
+  dist = 0,
+  limit = 30,
+  origin = null,
+  map = null,
+  pins = [],
+  here = null,
+  cursor = null,
+  searchEpoch = 0,
+  serial = 0;
+let timer;
+function toast(t) {
+  $("toast").textContent = t;
+  clearTimeout(timer);
+  timer = setTimeout(() => ($("toast").textContent = ""), 4200);
+}
+async function api(action, extra = {}) {
+  const g = serial;
+  if (
+    !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(
+      window.SALES_URL || "",
+    )
+  )
+    throw Error("영업 서버 배포 주소를 설정해 주세요.");
+  let out;
+  try {
+    const res = await fetch(window.SALES_URL, {
+      method: "POST",
+      body: JSON.stringify({ action, token, ...extra }),
+      credentials: "omit",
+      cache: "no-store",
+      signal: AbortSignal.timeout(45000),
+    });
+    out = await res.json();
+  } catch {
+    throw Error("연결 오류 · 다시 저장하기 전에 새로고침해 주세요.");
+  }
+  if (g !== serial) throw Error("세션 변경");
+  if (out.expired) {
+    leave();
+    throw Error("로그인이 만료됐어요.");
+  }
+  if (out.error) throw Error(out.error);
+  return out;
+}
+function leave() {
+  if (token) api("logout").catch(() => {});
+  serial++;
+  searchEpoch++;
+  me = token = "";
+  selected = null; choices = [];
+  rows = [];
+  pool = [];
+  shops = [];
+  active = [];
+  map = here = origin = cursor = null;
+  pins = [];
+  term = "";
+  tab = 0;
+  d.close();
+  d.innerHTML = "";
+  login();
+}
+function login() {
+  $("tabs").innerHTML = $("account").innerHTML = "";
+  app.innerHTML =
+    '<form id="sign" class="card stack login"><small>SERO &nbsp; / &nbsp; TEAM</small><h2>영업 관리 로그인</h2><p class="sub">세로 팀 계정으로 시작하세요.</p><select id="uid">' +
+    options(Object.values({ a: names.a, b: names.b, c: names.c }), 0) +
+    '</select><input id="pin" type="password" placeholder="팀 비밀번호" required><button class="solid">로그인</button><div class="sub" id="err"></div></form>';
+  $("sign").onsubmit = async (e) => {
+    e.preventDefault();
+    const b = e.target.querySelector("button");
+    b.disabled = true;
+    try {
+      const r = await api("login", {
+        id: users[+$("uid").value],
+        pin: $("pin").value,
+      });
+      token = r.token;
+      me = r.id;
+      rows = (await api("list")).rows;
+      render();
+    } catch (x) {
+      $("err").textContent = x.message;
+      b.disabled = false;
+    }
+  };
+}
+function aggregate() {
+  const gone = new Set(rows.map((r) => r.void));
+  active = rows
+    .filter((r) => !r.void && !gone.has(r.key))
+    .sort((a, b) => a.day.localeCompare(b.day) || a.ts.localeCompare(b.ts));
+  const records = new Map(pool.map((s) => [s.id, s]));
+  active.forEach((r) => {
+    if (!records.has(r.shop.id)) records.set(r.shop.id, r.shop);
+  });
+  shops = [...records.values()].map((s, i) => ({
+    s,
+    i,
+    state: 0,
+    by: "",
+    last: "",
+    due: "",
+    hist: [],
+    visits: 0,
+  }));
+  const index = new Map(shops.map((t) => [t.s.id, t]));
+  // Assign ownership in server append order, independent of backdated visits.
+  const valid = new Set(active.map(r => r.key));
+  for (const r of rows) {
+    if (!valid.has(r.key) || r.kind === 3) continue;
+    const t = index.get(r.shop.id);
+    if (!t.by) { t.by = r.by; t.first = r.key; }
+  }
+  for (const r of active) {
+    const t = index.get(r.shop.id);
+    t.hist.push(r);
+    if (r.kind !== 3) {
+      t.visits++;
+      t.last = r.day;
+    }
+    if (r.kind === 5) t.closer = r.by;
+    const next = [1, 2, 8, 9, 3, 4, 5, 6, 7][r.kind];
+    if (r.tags.includes("재방문 금지") || r.kind === 8) t.state = 7;
+    else if (r.kind !== 2 && r.kind !== 3 && t.state !== 7)
+      t.state = Math.max(t.state >= 8 ? 0 : t.state, next);
+    else if (!t.state) t.state = next;
+    if (r.due) t.due = r.due;
+    else if (r.kind !== 3) t.due = "";
+    for (const k of ["gear","brand","units","ac"]) if (r[k] != null) t[k] = r[k];
+    if (r.tel) t.tel = r.tel;
+  }
+  for (const t of shops) {
+    t.age = t.last
+      ? Math.round((Date.parse(day()) - Date.parse(t.last)) / 864e5)
+      : null;
+    t.revisit =
+      t.state !== 7 &&
+      (t.due ? t.due <= day() : t.age !== null && t.age >= limit);
+    t.dist = origin && t.s.x ? Math.round(distance(origin, t.s)) : null;
+  }
+}
+function go(i) {
+  searchEpoch++;
+  tab = i;
+  render();
+}
+function render() {
+  aggregate();
+  pins.forEach((p) => p.setMap(null));
+  pins = [];
+  map = null;
+  $("tabs").innerHTML = ["영업 지도", "매장 목록", "재방문", "팀 실적", "설정"]
+    .map((s, i) => btn(s, "go(" + i + ")", tab === i ? "on" : ""))
+    .join("");
+  $("account").innerHTML = badge(me) + btn("나가기", "leave()", "quiet");
+  const todays = active.filter((r) => r.by === me && r.day === day()),
+    first = new Set(shops.map((t) => t.first));
+  const vals = [
+    [
+      "오늘 신규",
+      todays.filter((r) => first.has(r.key)).length +
+        '<span style="font-size:13px;opacity:.72"> / 10</span>',
+    ],
+    ["인사 방문", todays.filter((r) => r.kind === 2).length],
+    ["재방문 필요", shops.filter((t) => t.revisit).length],
+    ["팀 방문", shops.filter((t) => t.visits).length],
+  ];
+  app.innerHTML =
+    '<div class="line"><h2>' +
+    ["오늘의 영업", "매장 목록", "재방문 일정", "팀 실적", "설정"][tab] +
+    "</h2><div>" +
+    btn("↻ 갱신", "refresh()", "quiet") +
+    btn("＋ 매장 추가", "manual()", "solid") +
+    "</div></div>";
+  if (tab === 3) return stats();
+  if (tab === 4) return settings();
+  if (tab === 0)
+    app.innerHTML +=
+      '<div class="kpis">' +
+      vals
+        .map(([k, v]) => "<div><small>" + k + "</small><b>" + v + "</b></div>")
+        .join("") +
+      "</div>";
+  const filters =
+    '<input id="q" placeholder="매장명 · 주소 · 특이사항" value="' +
+    esc(term) +
+    '" oninput="term=this.value;showRows()"><div class="row tools"><select aria-label="최초 담당자" onchange="person=+this.value;showRows()">' +
+    options(["담당 전체", ...users.map((u) => names[u])], person) +
+    '</select><select aria-label="상태" onchange="state=+this.value;showRows()">' +
+    options(["상태 전체", ...states], state) +
+    '</select><select aria-label="업종" onchange="scope=+this.value;showRows()">' +
+    options(["전 업종", "카페", "음식점", "학원", "병원", "기타"], scope) +
+    "</select></div>";
+  if (!tab) app.innerHTML += searchBox();
+  const mapHtml =
+    '<section class="card mapcard"><div id="map"></div><div class="float line"><select aria-label="지도 색상" onchange="mode=+this.value;showRows()">' +
+    options(["담당자별", "상태별", "경과일별"], mode) +
+    "</select>" +
+    btn("◎ 내 위치", "locate()") +
+    '</div><div class="float bottom row">' +
+    btn("이곳 카페 500m", "near(true)", "solid") +
+    btn("전 업종", "near(false)") +
+    '<button id="more" ' +
+    (cursor?.more ? "" : "hidden") +
+    ' onclick="near(false,true)">더 보기</button></div></section>';
+  app.innerHTML +=
+    '<div class="' +
+    (tab === 0 ? "split" : "") +
+    '"><section class="card ' +
+    (tab === 0 ? "panel" : "") +
+    '">' +
+    filters +
+    '<div class="sub" id="summary"></div><div id="list"></div></section>' +
+    (tab === 0 ? mapHtml : "") +
+    "</div>";
+  if (tab === 0) initMap();
+  showRows();
+}
+function color(t) {
+  return mode === 0
+    ? colors[t.by]
+    : mode === 1
+      ? palette[t.state]
+      : t.age === null
+        ? colors[""]
+        : t.age >= 90
+          ? "#c34436"
+          : t.age >= 60
+            ? "#db8400"
+            : t.age >= 30
+              ? "#8855cf"
+              : "#128271";
+}
+function showRows() {
+  let data = shops.filter(
+    (t) =>
+      (tab !== 0 || !cursor || (t.s.x && distance(cursor, t.s) <= 500)) &&
+      (!cursor?.cafe || tab !== 0 || /카페|커피|다방/.test(t.s.type) || t.s.cafe) &&
+      (!person || t.by === users[person - 1]) &&
+      (!state || (state === 1 ? !t.visits : t.state === state - 1)) &&
+      (tab !== 2 || t.revisit || (t.due && t.state !== 7)) &&
+      (!scope ||
+        [
+          /./,
+          /카페|커피|다방/,
+          /식당|음식|한식|중식|일식|분식|피자|치킨|구이|국수|요리/,
+          /학원/,
+          /병원|의원|치과/,
+          /기타/,
+        ][scope].test(t.s.type)) &&
+      [t.s.name, t.s.addr, ...t.hist.flatMap((r) => [r.note, ...r.tags])]
+        .join(" ")
+        .toLowerCase()
+        .includes(term.trim().toLowerCase()),
+  );
+  data.sort((a, b) =>
+    tab === 2
+      ? Number(b.revisit) - Number(a.revisit) ||
+        a.due.localeCompare(b.due) ||
+        b.age - a.age
+      : (a.dist ?? 1e8) - (b.dist ?? 1e8) || b.last.localeCompare(a.last),
+  );
+  $("summary").innerHTML =
+    data.length +
+    "곳 · " +
+    (tab === 2
+      ? limit + "일 이상 또는 지정일"
+      : mode === 0
+        ? users.map(badge).join(" ")
+        : mode === 1
+          ? "핀에 현재 상태 표시"
+          : "초록 30일 미만 · 보라 30일 · 주황 60일 · 빨강 90일 이상");
+  $("list").innerHTML =
+    data
+      .map((t) => {
+        const r = t.hist.at(-1);
+        return (
+          '<button class="item" onclick="detail(' +
+          t.i +
+          ')"><div class="line"><b><i class="pin" style="background:' +
+          color(t) +
+          '"></i>' +
+          esc(t.s.name) +
+          '</b><span class="chip" style="white-space:nowrap">' +
+          states[t.state] +
+          "</span></div><small>" +
+          esc(t.s.addr) +
+          " " +
+          (t.dist !== null ? "· " + t.dist + "m" : "") +
+          '</small><div class="line"><small>' +
+          names[t.by] +
+          " · " +
+          (t.last || "방문 전") +
+          " · " +
+          t.visits +
+          '회</small><small style="color:#b55715">' +
+          (t.revisit ? "방문 필요 " : "") +
+          esc(t.due) +
+          "</small></div>" +
+          (r
+            ? "<div>" +
+              esc(
+                [kinds[r.kind], ...r.tags, r.note]
+                  .filter(Boolean)
+                  .join(" · ")
+                  .slice(0, 62),
+              ) +
+              "</div>"
+            : "") +
+          "</button>"
+        );
+      })
+      .join("") ||
+    '<div class="blank">표시할 매장이 없어요.<br>필터를 확인하거나 지도를 조회하세요.</div>';
+  if (!tab) paint(data);
+}
+let center = { x: 127.0798, y: 37.601 },
+  zoom = 15;
+function initMap() {
+  const el = $("map");
+  const start = () => {
+    if ($("map") !== el) return;
+    if (!window.naver?.maps?.Map) {
+      el.innerHTML =
+        '<div class="maplabel">네이버 지도 연결을 확인하세요.<br>현재 위치로 주변 조회는 가능합니다.<br><button onclick="render()">지도 다시 연결</button></div>';
+      return;
+    }
+    const n = naver.maps,
+      m = (map = new n.Map("map", {
+        center: new n.LatLng(center.y, center.x),
+        zoom,
+      }));
+    if (cursor) {
+      const point = new n.LatLng(cursor.y, cursor.x);
+      new n.Circle({
+        map: m,
+        center: point,
+        radius: 500,
+        fillColor: "#2768ef",
+        fillOpacity: 0.07,
+        strokeColor: "#2768ef",
+        strokeWeight: 2,
+      });
+      new n.Marker({
+        map: m,
+        position: point,
+        icon: {
+          content:
+            '<div style="background:#153471;border:3px solid white;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 3px #2364dc"></div>',
+          anchor: new n.Point(9, 9),
+        },
+      });
+    }
+    n.Event.addListener(m, "idle", () => {
+      if (map === m) {
+        center = { x: m.getCenter().lng(), y: m.getCenter().lat() };
+        zoom = m.getZoom();
+      }
+    });
+    n.Event.addListener(m, "rightclick", (e) =>
+      manual(e.coord.lng(), e.coord.lat()),
+    );
+    showRows();
+  };
+  if (window.naver?.maps?.Map) return start();
+  window.salesMapReady = () => {
+    if (map || $("map") !== el) return;
+    if (!window.naver?.maps?.Map) {
+      setTimeout(() => { if (!map && $("map") === el) start(); }, 1500);
+    } else start();
+  };
+  window.navermap_authFailure = () => toast("네이버 지도 인증 실패 · 등록 도메인을 확인하세요.");
+  if ($("sales-sdk")) return;
+  let s = document.createElement("script");
+  s.id = "sales-sdk";
+  s.src =
+    "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" +
+    encodeURIComponent(window.MAP_ID) +
+    "&submodules=geocoder&callback=salesMapReady";
+  s.onload = () => setTimeout(() => window.salesMapReady(), 1800);
+  s.onerror = () => { s.remove(); start(); };
+  document.head.appendChild(s);
+}
+function paint(data) {
+  if (!map) return;
+  pins.forEach((p) => p.setMap(null));
+  pins = [];
+  function dot(t) {
+    return (
+      '<span class="dot" style="background:' +
+      color(t) +
+      '"><b>' +
+      ["–", "명", "상", "관", "계", "완", "정", "×", "인", "연"][t.state] +
+      "</b></span>"
+    );
+  }
+  data.forEach((t) => {
+    const s = t.s;
+    if (!s.x || !s.y) return;
+    const n = naver.maps,
+      p = new n.Marker({
+        position: new n.LatLng(s.y, s.x),
+        map,
+        title: s.name,
+        icon: {
+          content: dot(t),
+          size: new n.Size(34, 34),
+          anchor: new n.Point(17, 34),
+        },
+      });
+    n.Event.addListener(p, "click", () => detail(t.i));
+    pins.push(p);
+  });
+  if (map && here)
+    pins.push(
+      new naver.maps.Marker({
+        position: new naver.maps.LatLng(here.y, here.x),
+        map,
+        icon: {
+          content:
+            '<div style="width:18px;height:18px;background:#1572fe;border-radius:50%;border:3px solid white;box-shadow:0 0 0 8px #155ddd33"></div>',
+          anchor: new naver.maps.Point(9, 9),
+        },
+      }),
+    );
+}
+let choices = [];
+function searchBox() {
+  return (
+    '<section style="margin:0 0 12px"><form class="row" onsubmit="searchPlace(event)"><input type="search" style="flex:1;min-width:0" aria-label="목적지 검색" id="place" maxlength="80" required placeholder="' +
+    "역명, 장소 또는 주소 검색" +
+    '"><button class="solid" style="white-space:nowrap">검색</button></form><div id="matches" aria-live="polite"></div>' +
+    (cursor
+      ? '<div class="line" style="margin-top:6px"><b style="overflow-wrap:anywhere">' +
+        esc(cursor.label || "지도 중심") +
+        " · 반경 500m</b>" +
+        btn("범위 해제", "clearRadius()", "quiet") +
+        "</div>"
+      : "") +
+    "</section>"
+  );
+}
+function clearRadius() {
+  searchEpoch++;
+  cursor = origin = null;
+  render();
+}
+function addresses(query) {
+  return new Promise((resolve) => {
+    const svc = window.naver?.maps?.Service;
+    if (!svc?.geocode) return resolve(null);
+    setTimeout(() => resolve(null), 6500);
+    svc.geocode({ query }, (status, res) =>
+      resolve(
+        status === svc.Status.OK
+          ? (res.v2?.addresses || []).map((a) => ({
+              name: a.roadAddress || a.jibunAddress,
+              addr: a.jibunAddress,
+              x: +a.x,
+              y: +a.y,
+            }))
+          : null,
+      ),
+    );
+  });
+}
+async function searchPlace(e) {
+  e.preventDefault();
+  const out = $("matches"),
+    q = $("place").value.trim(),
+    epoch = ++searchEpoch;
+  if (!q) {
+    out.textContent = "검색어를 입력하세요.";
+    return;
+  }
+  out.textContent = "위치를 찾는 중…";
+  const [geo, local] = await Promise.all([
+        addresses(q).catch(() => null),
+        api("places", { query: q }).catch(() => null),
+      ]);
+  if (epoch !== searchEpoch || !out.isConnected) return;
+  choices = [...(geo || []), ...(local?.items || [])].filter(
+    (p) => p.name && p.x >= 124 && p.x < 132 && p.y >= 33 && p.y < 39,
+  );
+  out.innerHTML = choices.length
+    ? "<small>기준점을 누르면 주변 500m 카페를 조회해요.</small>" +
+      choices
+        .map((p, i) =>
+          btn(
+            "<b>" + esc(p.name) + "</b><br><small>" + esc(p.addr) + "</small>",
+            "pickPlace(" + i + ")",
+            "item",
+          ),
+        )
+        .join("")
+    : (geo === null
+          ? "주소 검색 연결을 확인하세요. "
+          : "주소를 더 자세히 입력해 보세요. ") +
+        (local?.disabled
+          ? "장소명 검색은 서버에 네이버 검색 키를 등록해야 해요."
+          : !local
+            ? "장소명 검색 연결을 확인하세요."
+            : "");
+}
+function pickPlace(i) {
+  const p = choices[i];
+  $("matches").textContent = "";
+  $("place").value = p.name;
+  near(true, false, p);
+}
+function distance(a, b) {
+  const rad = Math.PI / 180;
+  return (
+    12742000 *
+    Math.asin(
+      Math.sqrt(
+        Math.sin(((a.y - b.y) * rad) / 2) ** 2 +
+          Math.cos(a.y * rad) *
+            Math.cos(b.y * rad) *
+            Math.sin(((a.x - b.x) * rad) / 2) ** 2,
+      ),
+    )
+  );
+}
+
+function locate() {
+  if (!navigator.geolocation) return toast("위치 기능을 사용할 수 없어요.");
+  const g = ++searchEpoch;
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      if (g !== searchEpoch) return;
+      cursor = null;
+      center = origin = here = { x: p.coords.longitude, y: p.coords.latitude };
+      if (map) map.setCenter(new naver.maps.LatLng(center.y, center.x));
+      aggregate();
+      if (!tab) render();
+      toast("내 위치를 중심으로 조회할 수 있어요.");
+    },
+    () => toast("위치 권한을 확인하거나 지도를 이동하세요."),
+    { timeout: 10000 },
+  );
+}
+async function near(cafe, more = false, place = null) {
+  const q = more
+    ? { ...cursor, page: cursor.page + 1 }
+    : {
+        ...(place ? { x: place.x, y: place.y, label: place.name } : center),
+        cafe,
+        page: 1,
+      };
+  const epoch = ++searchEpoch;
+  if (!more) {
+    center = {x:q.x,y:q.y};
+    origin = cursor = q;
+    zoom = 14;
+    pool = [];
+    scope = state = person = 0;
+    term = "";
+    render();
+  }
+  toast("주변 매장 조회 중…");
+  try {
+    const r = await api("near", { x: q.x, y: q.y, page: q.page, cafe: q.cafe });
+    if (epoch !== searchEpoch) return;
+    pool = [...new Map((more ? pool.concat(r.items) : r.items).map(s => [s.id,s])).values()];
+    cursor = { ...q, more: r.more };
+    origin = q;
+    if (!more) {
+      center = { x: q.x, y: q.y };
+      zoom = 14;
+    }
+    scope = state = person = 0;
+    term = "";
+    if (!d.open) render(); else aggregate();
+    toast(
+      "반경 500m · " +
+        pool.filter((s) => distance(s, q) <= 500).length +
+        "곳 불러옴" +
+        (r.more ? " · 더 보기 가능" : ""),
+    );
+  } catch (x) {
+    toast(x.message);
+  }
+}
+let selected;
+function manual(x = center.x, y = center.y) {
+  d.innerHTML =
+    '<form class="pad stack" id="add"><div class="line"><h2>직접 등록</h2>' +
+    btn("닫기", "d.close()") +
+    '</div><p>핀 위치는 지도 중심 기준이에요. 좌표를 수정할 수 있어요.</p><input id="sn" required maxlength="90" placeholder="매장명과 지점명"><input id="ad" required maxlength="160" placeholder="주소"><input id="ty" value="카페" placeholder="업종"><div class="cols"><label>위도<input id="sy" type="number" step="any" min="33" max="39" required value="' +
+    y +
+    '"></label><label>경도<input id="sx" type="number" step="any" min="124" max="132" required value="' +
+    x +
+    '"></label></div><button class="solid">활동 입력으로</button></form>';
+  d.showModal();
+  $("add").onsubmit = (e) => {
+    e.preventDefault();
+    const s = {
+      id: key(),
+      name: $("sn").value.trim(),
+      addr: $("ad").value.trim(),
+      type: $("ty").value.trim(),
+      x: +$("sx").value,
+      y: +$("sy").value,
+    };
+    const old = shops.find((t) => t.s.name === s.name && t.s.addr === s.addr);
+    if (old) {
+      detail(old.i);
+      return;
+    }
+    selected = { s, state: 0, hist: [], by: "", visits: 0 };
+    detail(-1);
+  };
+}
+function title(s) {
+  return (
+    '<div class="line"><h2>' +
+    esc(s) +
+    "</h2>" +
+    btn("닫기", "d.close()", "quiet") +
+    "</div>"
+  );
+}
+function crew(group) {
+  return users
+    .map(
+      (u) =>
+        '<button type="button" class="tag ' +
+        group +
+        '" data-u="' +
+        u +
+        '" onclick="this.classList.toggle(&quot;on&quot;)">' +
+        names[u] +
+        "</button>",
+    )
+    .join(" ");
+}
+let chosen = 0;
+function choose(k) {
+  chosen = k;
+  [...$("kinds").children].forEach((b, i) => b.classList.toggle("on", i === k));
+  $("work").hidden = k !== 6;
+  $("save").textContent = kinds[k] + " 저장";
+}
+function detail(i) {
+  const t = (selected = i < 0 ? selected : shops[i]),
+    s = t.s;
+  const lines = t.hist
+    .slice()
+    .reverse()
+    .map(
+      (r) =>
+        '<div class="history"><small>' +
+        esc(r.day) +
+        " · " +
+        names[r.by] +
+        " · " +
+        kinds[r.kind] +
+        "</small><div>" +
+        esc([...r.tags, r.note].filter(Boolean).join(" · ")) +
+        "</div>" +
+        "<small>" + esc([r.tel,r.gear,r.brand,r.units && r.units+"대",r.ac,r.due && "예정 "+r.due].filter(Boolean).join(" · ")) + "</small>" +
+        (r.kind === 6
+          ? "<small>작업 " +
+            r.crew.map((u) => names[u]).join(", ") +
+            " / 촬영·편집 " +
+            r.media.map((u) => names[u]).join(", ") +
+            " · " +
+            r.amount.toLocaleString() +
+            "원</small>"
+          : "") +
+        (me === "a"
+          ? btn("기록 취소", "cancelRow('" + r.key + "')", "quiet tag")
+          : "") +
+        "</div>",
+    )
+    .join("");
+  d.innerHTML =
+    '<form id="event"><div class="pad stack">' +
+    title(s.name) +
+    "<div>" +
+    esc(s.addr) +
+    ' · <a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' +
+    encodeURIComponent(s.name + " " + s.addr) +
+    '">네이버 검색 ↗</a>' +
+    (s.x ? btn("지도에서 보기", "focusStore()", "quiet") : "") +
+    "</div><div>" +
+    badge(t.by) +
+    " · " +
+    states[t.state] +
+    " · " +
+    t.visits +
+    "회 방문 " +
+    (t.closer ? " · 계약 " + names[t.closer] : "") +
+    "</div>" +
+    (t.hist.length
+      ? '<div class="chip">최근 ' +
+        esc(t.hist.at(-1).day) +
+        " · " +
+        esc(
+          [kinds[t.hist.at(-1).kind], ...t.hist.at(-1).tags, t.hist.at(-1).note]
+            .filter(Boolean)
+            .join(" · "),
+        ) +
+        "</div>"
+      : "") +
+    '<div class="grid" id="kinds">' +
+    kinds.map((k, j) => btn(k, "choose(" + j + ")")).join("") +
+    '</div><div id="work" hidden><label>작업자 · 복수 선택</label>' +
+    crew("worker") +
+    "<label>촬영·편집</label>" +
+    crew("editor") +
+    '<label>현장 매출 (원)<input type="number" min="0" step="1" id="amount"></label></div><div class="wrap" id="tags">' +
+    quick
+      .map((q) => btn(q, "this.classList.toggle(&quot;on&quot;)", "tag"))
+      .join("") +
+    '</div><textarea id="note" rows="2" maxlength="900" placeholder="특이사항 · 다음 방문 때 확인할 내용"></textarea><div class="cols"><label>활동일<input id="date" required type="date" value="' +
+    day() +
+    '" max="' +
+    day() +
+    '"></label><label>다음 방문일<input id="due" type="date"></label></div><details><summary>장비 · 연락처</summary><input id="gear" maxlength="200" value="' +
+    esc(t.gear) +
+    '" placeholder="기타 장비 메모"><div class="cols"><label>제빙기 브랜드<input id="brand" maxlength="80" value="' + esc(t.brand) + '"></label><label>대수<input id="units" type="number" min="0" max="9999" value="' + esc(t.units) + '"></label></div><label>에어컨 종류<input id="ac" maxlength="100" value="' + esc(t.ac) + '"></label><input id="tel" type="tel" maxlength="60" value="' +
+    esc(t.tel) +
+    '" placeholder="업무 연락처"></details><b>전체 이력 ' +
+    t.hist.length +
+    "건</b>" +
+    lines +
+    '</div><footer class="sticky"><div id="warn" style="color:#b13c22"></div><button id="save" class="solid"></button></footer></form>';
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  choose(t.visits ? 2 : 0);
+  $("event").onsubmit = (e) => {
+    e.preventDefault();
+    const people = (c) =>
+      [...d.querySelectorAll("." + c + ".on")].map((b) => b.dataset.u);
+    const crew = people("worker"),
+      media = people("editor");
+    if (chosen === 6 && !crew.length) {
+      $("warn").textContent = "실제 작업자를 선택하세요.";
+      return;
+    }
+    if ($("due").value && $("due").value < $("date").value) {
+      $("warn").textContent = "다음 방문일을 확인하세요.";
+      return;
+    }
+    if (t.state === 7 && !confirm("영업 제외 매장입니다. 활동을 기록할까요?")) return;
+    if (chosen === 0 && t.visits && !confirm("이미 방문한 매장입니다. 명함 전달을 추가할까요?")) return;
+    save({
+      key: key(),
+      shop: s,
+      kind: chosen,
+      day: $("date").value,
+      due: $("due").value,
+      note: $("note").value.trim(),
+      tags: [...$("tags").querySelectorAll(".on")].map((b) => b.textContent),
+      gear: $("gear").value, brand: $("brand").value, units: $("units").value, ac: $("ac").value,
+      tel: $("tel").value,
+      crew: chosen === 6 ? crew : [],
+      media: chosen === 6 ? media : [],
+      amount: chosen === 6 ? Number($("amount").value) : 0,
+    });
+  };
+}
+function focusStore() {
+  center = { x: Number(selected.s.x), y: Number(selected.s.y) };
+  cursor = origin = null;
+  zoom = 18;
+  state = person = scope = dist = 0;
+  term = "";
+  d.close();
+  go(0);
+}
+function cancelRow(k) {
+  if (confirm("집계에서 제외할까요? 원본은 시트에 보존됩니다."))
+    save({ key: key(), void: k });
+}
+let pending = false;
+async function save(row) {
+  if (pending) return;
+  pending = true;
+  $("save").disabled = true;
+  try {
+    rows = (
+        await api(row.void ? "void" : "save", { row, version: rows.length })
+      ).rows;
+    d.close();
+    render();
+    toast(row.void ? "취소 이력 저장됨" : "활동을 저장했어요.");
+  } catch (x) {
+    if ($("warn")) $("warn").textContent = x.message;
+    else toast(x.message);
+  } finally {
+    pending = false;
+    if ($("save")) $("save").disabled = false;
+  }
+}
+async function refresh() {
+  try {
+    rows = (await api("list")).rows;
+    render();
+    toast("기록을 갱신했어요.");
+  } catch (x) {
+    toast(x.message);
+  }
+}
+function stats() {
+  const start = [
+    day(),
+    day(-((new Date(day()).getUTCDay() + 6) % 7)),
+    day().slice(0, 8) + "01",
+    "",
+  ][period];
+  const events = active.filter((r) => r.day >= start),
+    fresh = new Set(shops.map((t) => t.first));
+  const wins = new Set(shops.map((t) => t.hist.find((r) => r.kind === 5)?.key));
+  app.innerHTML +=
+    '<div class="wrap tools">' +
+    ["오늘", "이번 주", "이번 달", "전체"]
+      .map((s, i) =>
+        btn(s, "period=" + i + ";render()", period === i ? "on" : ""),
+      )
+      .join("") +
+    '</div><div class="stack"><div class="card">팀 작업 매출<h2>' +
+    events.reduce((v, r) => v + r.amount, 0).toLocaleString() +
+    "원</h2><small>작업 완료 건당 1회 합산 · 공동 작업자에게 중복 배분하지 않음</small></div>" +
+    users
+      .map((u) => {
+        const own = events.filter((r) => r.by === u),
+          leads = own.filter((r) => fresh.has(r.key)),
+          ids = new Set(leads.map((r) => r.shop.id));
+        const converted = active.filter(
+          (r) => wins.has(r.key) && ids.has(r.shop.id),
+        ).length;
+        const metrics = [
+          ["신규 매장", leads.length],
+          ["인사 방문", own.filter((r) => r.kind === 2).length],
+          ["점주 상담", own.filter((r) => r.kind === 1).length],
+          ["계약 성사", own.filter(r=>r.kind===5).length],
+          ["첫 계약 성사", own.filter((r) => wins.has(r.key)).length],
+          ["현장 작업", events.filter((r) => r.crew.includes(u)).length],
+          ["촬영·편집", events.filter((r) => r.media.includes(u)).length],
+        ];
+        return (
+          '<section class="card"><div class="line"><b>' +
+          badge(u) +
+          "</b><small>신규 매장 계약률 " +
+          (ids.size ? Math.round((converted * 100) / ids.size) + "%" : "—") +
+          '</small></div><div class="meter"><div style="background:' +
+          colors[u] +
+          ";width:" +
+          (100 * converted) / (ids.size || 1) +
+          '%"></div></div><div class="grid">' +
+          metrics
+            .map(
+              ([k, v]) =>
+                '<div class="metric"><small>' +
+                k +
+                "</small> <b>" +
+                v +
+                "</b></div>",
+            )
+            .join("") +
+          "</div><details><summary>활동 내역</summary>" +
+          events
+            .filter(
+              (r) => r.by === u || r.crew.includes(u) || r.media.includes(u),
+            )
+            .reverse()
+            .map(
+              (r) =>
+                "<p>" +
+                esc(r.day + " " + r.shop.name) +
+                " · " +
+                kinds[r.kind] +
+                " " +
+                (r.crew.includes(u) ? "작업 " : "") +
+                (r.media.includes(u) ? "촬영·편집" : "") +
+                "</p>",
+            )
+            .join("") +
+          "</details></section>"
+        );
+      })
+      .join("") +
+    "<small>선택 기간 최초 방문 매장 중 현재까지 계약 성사를 기록한 매장 비율입니다. 계약 성사 수는 실제 계약을 기록한 사람에게 잡혀요.</small></div>";
+}
+function settings() {
+  app.innerHTML +=
+    '<section class="card stack tools">' +
+    users.map(badge).join("") +
+    '<label>재방문 추천 기준 · 이 기기</label><select onchange="limit=+[30,60,90][this.value];storage.setItem(&quot;seroLimit&quot;,limit);render()">' +
+    options(["30일", "60일", "90일"], [30, 60, 90].indexOf(limit)) +
+    "</select><p>최초 방문자는 고정하고 인사 방문은 별도 집계합니다. 전화·문자는 방문 횟수에서 제외됩니다. 다음 방문일이 우선하며 거절 매장은 추천에서 빠집니다.</p>" +
+    (me === "a" ? btn("활동 원본 백업 (JSON)", "backup()") : "") +
+    "</section>";
+}
+async function backup() {
+  if (me !== "a") return;
+  let snapshot;
+  try { snapshot = (await api("backup")).rows; } catch (e) { return toast(e.message); }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }),
+  );
+  a.download = "sero-" + day() + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+limit = Number(storage.getItem("seroLimit")) || 30;
+login();
+</script></html>
